@@ -129,6 +129,13 @@ ln -sf "$AGENT_SOURCE_DIR"/AGENTS.md "$CODEX_DIR"/AGENTS.md
 mkdir -p "$CODEX_DIR"/rules
 ln -sf "$REPO_DIR"/config/codex/rules/default.rules "$CODEX_DIR"/rules/default.rules
 
+### gemini ###
+readonly GEMINI_DIR="$HOME/.gemini"
+if [ ! -d "$GEMINI_DIR" ]; then
+    mkdir -p "$GEMINI_DIR"
+fi
+ln -sf "$AGENT_SOURCE_DIR"/AGENTS.md "$GEMINI_DIR"/GEMINI.md
+
 ### ghostty ###
 readonly GHOSTTY_CONFIG_DIR="$HOME/.config/ghostty"
 if [ ! -d "$GHOSTTY_CONFIG_DIR" ]; then
