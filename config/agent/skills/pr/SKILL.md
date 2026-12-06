@@ -1,6 +1,6 @@
 ---
 name: pr
-description: 現在のブランチの変更から GitHub Pull Request を作成するためのスキル。ユーザーが「PR を作って」「プルリクを作成して」「現在の差分から PR 文面を書いて」「PR タイトルと説明を作って」と依頼したときに使う。ブランチ確認、変更分析、push 判定、PR title と body の生成、`claude` ラベル確認、`gh pr create` 実行までを扱う。
+description: 現在のブランチの変更から GitHub Pull Request を作成するためのスキル。ユーザーが「PR を作って」「プルリクを作成して」「現在の差分から PR 文面を書いて」「PR タイトルと説明を作って」と依頼したときに使う。ブランチ確認、変更分析、push 判定、PR title と body の生成、`gh pr create` 実行までを扱う。
 ---
 
 # PR
@@ -22,7 +22,12 @@ description: 現在のブランチの変更から GitHub Pull Request を作成�
 - デフォルトブランチとの差分 diff を確認する。
 - commit message だけに頼らず、実際の変更内容から PR の type と中心的な変更点を推定する。
 
-タイトルと本文を作る前に `references/pr-format.md` を読む。
+タイトルと本文を作る前に、次を読む。
+
+- [references/pr-format.md](references/pr-format.md)：セクション構成、長さの目安、省略する実装詳細の基準。
+- `yomiyasu` スキル（利用可能な環境では毎回適用する）：`--doc-type pr`・`--stance=説明`・`--no-record` で標準入力から本文を推敲・検査する。PR 本文へは推敲済みの本文だけを使い、変更報告や確認の記録は貼らない。
+
+ユーザーが参考PRを指定した場合は、本文を取得して構成と説明の粒度を確認し、ユーザーの指定を優先する。過去のPRの検証結果やIssue番号を流用しない。
 
 ### Step 3: リモートブランチの有無を確認する
 
@@ -32,19 +37,14 @@ description: 現在のブランチの変更から GitHub Pull Request を作成�
 ### Step 4: PR メタデータを準備する
 
 - Conventional Commits 形式の title を作成する。
-- `Summary`、`Changes`、`Test plan`、`Additional notes` を含む本文を作成する。
-- `Summary` は短く保ち、最も重要な変更に絞る。
+- 本文は参照ファイルの6セクションで構成し、diff を読めば分かる実装詳細へ踏み込まず、変更前後の振る舞い、理由、検証観点、制約、関連Issueを簡潔に記載する。
+- 日本語のですます調で書き、太字と「ラベル: 説明文」型の箇条書きは使わない（`対象アプリ: ...` のような値だけの項目は除く）。
+- 草稿を書いたら `yomiyasu`（`--doc-type pr`、`--stance=説明`、`--no-record`）で推敲・検査し、冗長表現、不要な読点、文末の揺れ、根拠のない断定を整える。
 - 実装が未完了、ブロック中、または検証待ちの場合にだけ Draft PR を使う。
 
-### Step 5: `claude` ラベルの存在を確認する
-
-- `gh label list` で既存ラベルを確認する。
-- `claude` が存在しない場合は、設定された色と説明で作成する。
-
-### Step 6: PR を作成する
+### Step 5: PR を作成する
 
 - 準備した title と body を使って `gh pr create` を実行する。
-- `claude` ラベルを付与する。
 - タスク文脈上必要であれば issue 連携を含める。
 
 ## 運用ルール
@@ -52,5 +52,6 @@ description: 現在のブランチの変更から GitHub Pull Request を作成�
 - `main` または `master` から PR を作成しない。
 - 実際に走らせていないテストを書かない。検証状況は事実に合わせて記述する。
 - commit message が荒れていても、タイトルは branch diff に一致させる。
+- diff を読めば分かるファイルパス、内部シンボル名、細かな数値やテスト件数、実行コマンドの羅列で本文を膨らませない。
 - 本文は、レビュー担当者が意図、変更範囲、検証内容を素早く理解できる簡潔さを優先する。
 

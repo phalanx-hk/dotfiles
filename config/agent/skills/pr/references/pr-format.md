@@ -2,48 +2,55 @@
 
 ## Title
 
-Use:
+Conventional Commits形式の`<type>: <変更内容>`とし、実際の差分に合う日本語の件名にする。
 
-```text
-<type>: <short description>
-```
+## 基本方針（簡潔さと粒度）
 
-Pick the type from the same categories used in Conventional Commits.
+- レビュー担当者が「何が変わったか、なぜ変えたか、何を確認したか、未確認や影響は何か」を短時間で追える長さに収める。
+- diff を読めば分かる実装詳細（ファイルパス一覧、内部の変数・トークン・コンポーネント・props 名、細かな CSS 値やブレークポイント、コマンド全文やファイルごとのテスト件数内訳）は書かない。制約、互換性、未確認理由の説明に直接必要な識別子や数値だけを書く。
+- 太字は使わない。箇条書きでは「ラベル: 説明文」の形（例: `- 共通化: 余白を統一しました`）を避け、直接 1 文で書く（`- 対象アプリ: apps/frontend` のような値だけの項目は除く）。
+- 同じ内容を複数セクションで言い換えて繰り返さない。
 
-## Body
+## 本文の構成と目安
 
-Use this structure:
+以下の6セクションを、この順序と見出しで記載する。
 
-```markdown
-## Summary
-- <3 items or fewer>
+### `## Summary`
 
-## Changes
-- <main implementation changes>
+変更後に何が変わるかを 1〜2 文で述べる。機能名だけの列挙や、後続セクションの予告にしない。
 
-## Test plan
-- <tests run or checks to run>
+### `## 背景（どんな問題があったか）`
 
-## Additional notes
-- <optional follow-ups, rollout notes, or caveats>
-```
+変更前の状態と変更が必要な理由を、話題ごとに 1 文の短い段落で説明する（全体で 1〜2 段落）。対象と現象が伝わる具体にとどめ、コードレベルの解説は書かない。
 
-## Writing Rules
+### `## Changes（どう変えたか）`
 
-- `Summary` should stay short and reviewer-oriented.
-- `Changes` should mention the most important implementation areas, not every file.
-- `Test plan` must reflect real verification status.
-- `Additional notes` is optional; omit empty filler.
+必要に応じて冒頭 1 文で変更範囲と維持する範囲を示し、変更点は箇条書きで 1 項目 1〜2 文にまとめる。ファイル一覧や内部実装の解説にせず、利用者・運用から見た振る舞いの変化と設計上の判断理由・トレードオフを書く。
+
+### `## Test plan`
+
+チェックリストで実施済みと未実施を分ける。
+
+- `[x]`：実行して成功した確認だけを、観点（静的検査、型検査、ユニットテスト、E2E、目視確認など）ごとに 1 行へまとめて記載する。コマンド列挙やテストファイルごとの件数内訳は省略する。
+- `[ ]`：未実施の確認を記載する。失敗や環境制約がある場合は、理由と確認先（CI など）を 1 文で書く。
+
+コンパイル成功を実機動作の確認と同一視しない。既知の失敗や制約は隠さず書く。
+
+### `## Additional notes`
+
+対象アプリ、API 契約・migration の有無、VRT 差分、互換性、導入順、切り戻しなど、レビューや運用で必要な補足だけを短く書く。コードから分かる詳細や会話の経緯は繰り返さない。該当事項がない場合は「補足事項はありません。」とする。
+
+### `## Related issue`
+
+実際に関連するIssue・親Issue・他リポジトリのPRをリンクする。完了条件を満たすIssueだけ`Closes #番号`とし、複数PRの依存関係があれば導入順を示す。関連Issueがない場合は「対応するIssueはありません。」とする。
+
+## 推敲と点検
+
+利用可能な環境では `yomiyasu` スキル（`--doc-type pr`、`--stance=説明`、`--no-record`、本文のみ出力）を適用し、不自然な読点、ラベル付き箇条書き、文末の揺れ、根拠のない断定を整える。
+
+推敲後に全文を見直し、diff を読めば分かる実装詳細や重複が残っていれば削る。未確認事項は未確認のまま示し、文章に変化を付けるための問いや装飾は加えない。
 
 ## Draft Criteria
 
-Use Draft PR when:
-
-- key implementation is intentionally incomplete
-- validation is still pending
-- external dependency or reviewer input is blocking completion
-
-## Label Rule
-
-Ensure the PR uses the `claude` label. If the label is missing, create it before the PR is opened.
+実装が未完了、必要な検証が未完了、または外部依存で完了できない場合はDraft PRとする。任意の実機確認が残る場合は、その位置付けと検証済みの範囲を区別する。
 

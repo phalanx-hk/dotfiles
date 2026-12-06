@@ -31,7 +31,6 @@ fzf ="latest"
 atuin = "latest"
 zoxide = "latest"
 helix = "latest"
-codex = "latest"
 claude = "latest"
 k6 = "latest"
 
@@ -41,6 +40,10 @@ k6 = "latest"
 "npm:difit" = "latest"
 "npm:svelte-language-server" = "latest"
 "npm:@pranshuparmar/witr" = "latest"
+"npm:pnpm" = "12.5.1"
+opentofu = "1.9.0"
+pnpm = "latest"
+codex = "0.162.1"
 
 [settings]
 idiomatic_version_file_enable_tools = ["python"]
