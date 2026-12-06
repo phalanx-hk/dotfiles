@@ -8,6 +8,7 @@
   "permissions": {
     "allow": [
       "Bash",
+      "Bash(gcloud logging read:*)",
       "MultiEdit",
       "WebFetch",
       "WebSearch",
@@ -24,7 +25,6 @@
       "Bash(while true:*)",
       "Bash(terraform destroy:*)",
       "Bash(terraform apply:*)",
-      "Bash(gcloud:*)",
       "Bash(gsutil:*)",
       "Bash(bq:*)",
       "Bash(kubectl apply:*)",
@@ -88,17 +88,35 @@
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true
+    "skill-creator@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
-  "alwaysThinkingEnabled": true,
-  "showClearContextOnPlanAccept": true,
-  "skipAutoPermissionPrompt": true,
   "extraKnownMarketplaces": {
     "anthropic-agent-skills": {
       "source": {
         "source": "github",
         "repo": "anthropics/skills"
       }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      }
     }
-  }
+  },
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
+    }
+  },
+  "showClearContextOnPlanAccept": true,
+  "tui": "fullscreen",
+  "theme": "dark",
+  "skipAutoPermissionPrompt": true
 }
